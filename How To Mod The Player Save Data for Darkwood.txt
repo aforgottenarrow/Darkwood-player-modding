@@ -1,0 +1,108 @@
+How to Mod the player data and other things in Darkwood using the sav.dat
+
+Forward:
+Darkwood is a wonderful game that blends survival with crafting and horror. Before you use this guide, please play the game straight up, as this guide only teaches you how to totally spoof the game.
+
+
+Accessing the sav.dat file
+On windows, to access the sav.dat folder, type WIN+R, then type %appdata% in the field, press enter./ this will take you to your appdata/roaming folder. From there, navigate backwards to appdata, and select Local Low. Your darkwood save is located there, inside a folder named "Acid Wizards". Once inside, youll see folders.( C:\Users\AForg\AppData\LocalLow\Acid Wizard Studio\Darkwood/1_4Save) Once inside, you must select the proper folder for the save slot you want to edit. Slot one is folder named Prof1, then save slot 2 is in prof_2, etc. Remember to back up your file before tampering.
+There are 2 files named sav.dat. One has readable words, the other is all hash. You want the one with readable words in it. You can open and edit it in notepad.
+
+HEALTH< STAMINA< LIVES<UPGRADES
+From the very top of the dat file, all your player information is at the top.
+Health and stamina, as well as several upgrades can be found in the top two lines. The values can then be altered. The maximum value is 2E+07
+In the below example Ive given unlimited stamina, gave myself 8 health/stamina upgrades, 3 inventory upgrades, and 6 lives
+
+"health":325.0,"stamina":2E+07,"experience":35120,"currentLevel":8,"healthUpgrades":8,"staminaUpgrades":8,"hotbarUpgrades":3,"inventoryUpgrades":3,"lastTimeAte":1400,"saturation":0.0,"fedToday":false,"lifes":6,"recipes":["bandages_alcohol","bandages","torch","lockpick"],"craftedItems":[{"_string":"hotbarPlus_01","_int":3}
+
+SKILLS NEVER RUN OUT
+Four or five lines down from the top you will find the active effects (sight, acid blood, ets) They are listed as "type":#, with "#" being the corresponding number for each effect. Some effect numbers are- 
+"type":3  (?)
+"type":5  (pill lungs)
+"type":7  (pill healing)
+"type":12 (sight)
+"type":22 (antidote)
+"type":24 (time freeze)
+This is an incomplete list, and the names aren't 100% in the right order, but you get the picture. You may feel free to sort that out and add the rest, or wait for me to probably never bother.
+Below are my active effects. The duration of each effect can be maxed to 2E+07. So in my active effects I have healing permanently on, and each other effect permanently on. This can make the player immortal, because with the pill healing permanently on, as soon as you take damage, it regenerates.  
+
+example of maxed out health regen   
+					 {"type":5,"duration":2E+07,"
+
+
+***using consumables will instantly remove the permanent effects
+In this example I have several effects locked permanently on.
+
+{"effects":[{"type":7,"duration":2E+07,"modifier":1.0,"interval":0.01,"timeElapsed":3983.65723},{"type":5,"duration":2E+07,"modifier":1.8,"interval":0.0,"timeElapsed":2739.72485},{"type":3,"duration":2E+07,"modifier":1.7,"interval":0.0,"timeElapsed":2739.72485},{"type":22,"duration":2E+07,"modifier":0.0,"interval":0.0,"timeElapsed":146.034348},{"type":24,"duration":0.0,"modifier":1.0,"interval":0.0,"timeElapsed":0.0},{"type":12,"duration":2E+07,"modifier":1.0,"interval":1.0,"timeElapsed":8.630176}]},
+
+REPUTATION WITH THE TRADERS
+To add reputation with the traders and the wolf man, search for the word "reputation" using the notepad "Find" tool. it will show like this-
+
+				{"name":"wolfman","reputation":999999,"dead":false,"deadID":0,"attackedID":0,"wantsToTalk":true}
+                                 
+the default reputation for wolfman is 50 but above it has been changed to 999999. All the traders are in one cluster. DO NOT MAX THE VALUES TO 2E+7
+Below you can see Ive changed the reputation with all relevant traders to 999999
+
+{"name":"wolfman","reputation":9999999,"dead":false,"deadID":0,"attackedID":0,"wantsToTalk":true},{"name":"piotrek","reputation":999999,"dead":false,"deadID":0,"attackedID":0,"wantsToTalk":true},{"name":"theThree","reputation":999999,"dead":false,"deadID":0,"attackedID":0,"wantsToTalk":true},{"name":"musician","reputation":0,"dead":false,"deadID":0,"attackedID":0,"wantsToTalk":true},{"name":"doctor","reputation":999999,"dead":true,"deadID":18767,"attackedID":0,"wantsToTalk":true},{"name":"nightTrader","reputation":999999,"dead":false,"deadID":0,"attackedID":0,"wantsToTalk":true}
+
+
+Change the amount of inventory items
+Inventory Items appear toward the top of the data file just under the player stats and look like this(Notice the "slotId")
+
+	{"slotId":1,"type":"rag","durability":0.0,"amount":999,"isRecipe":false,"recipeFor":null,"modifiers":[],"upgrades":[],"timeDeactivated":0.0,"shouldBeActive":false,"timeSeen":0
+
+For usable/consumable Items, you can change the amount to 999 as shown above.
+It is entirely possible to spawn items into slotId's by typing the correct name into the space designated after "type"
+
+FLASHLIGHT NEVER NEEDS A BATTERY
+To make a flashlight that never needs a battery, locate its slotId and change the "durability" to 2E+7, and its amount to anything higher than 1.
+
+	{"slotId":4,"type":"flashlight_02","durability":2E+7,"amount":89,"isRecipe":false,"recipeFor":null,"modifiers":[],"upgrades":[],"timeDeactivated":0.0,"shouldBeActive":false,"timeSeen":0}
+
+In the line above you see the flashlight has infinite durability, and is stacked to 89, meaning I can sell the stack, or keep some in storage. It will never need a battery.
+
+GUNS HAVE INFINITE AMMO AND ARE SEMI AUTOMATIC
+To make guns that dont need to reload, locate your weapons slotID and change the amount to whatever number you like. Below Ive set my ammo to 999 for the sub machine gun, and the double barrel shotty. 
+
+{"slotId":17,"type":"weapon_submachine_01_full","durability":0.0,"amount":999,
+{"slotId":0,"type":"weapon_shotgun_01_breakAction_Double","durability":0.0,"amount":999,
+
+
+LIGHT ARMOR UNBREAKABLE
+Locate the armors slotId, and change the durability
+
+{"slotId":14,"type":"armor_light","durability":2E+07,"amount":96,
+
+GENERATOR HAS INFINITE FUEL
+search for the word "fuel". Youll be taken to blocks of data for the various generators in the game. Look for the "fuel/max_fuel" values and change them to 2E+07. Since there is no way to determine really which generator is at what hide out, I recommend cycling through and changing the fuel values for all generators. Example below of a generators information.
+
+"Name":"Generator_02","ID":14833,"pID":9228,"Active":false,"p":[-7911.0,-1.0,-11220.0],"r":[0.49999994,0.499999881,-0.50000006,0.500000238],"s":[1.00000024,1.0,1.0],"itS":{"isOn":false,"hasPower":true,"destroyed":false,"searched":false,"disabled":false,"examined":false,"health":100,"lureHealth":0.0,"feeder":null,"seS":null,"aS":null,"sS":null,"hpS":null,"cS":null,"iS":null,"chS":null,"saS":null,"isS":{"synchronizeWithSoundID":-1}},"genS":{"fuel":2E+07,"maxFuel":2E+07,"powerItemsIDs":[14834,14835,14836,14837,14838]}},{"Name":"Lamp_wall_
+
+UNLOCK COMBINATIONS
+To unlock combinations, you have to search for the one you want to change. These must be searched for on a case by case basis. Take note of the current combination on the lock ingame. DONT CHANGE IT, just remember it.  Use the Find tool to search for "currentCombination" and cycle through until you find the one you are looking for. in the below example I look for the current combination 3256 from the lock in game. Next to that you will see the actual combination.
+
+{"combination":"2531","currentCombination":"3256","locked":true
+
+This is also how to get the combination to wolfman crates (crate1 and crate2)
+
+SOME OTHER FINDINGS THAT I WILL NOT INSTRUCT
+Furniture, doors, and barricades can all be made unbreakable if you take the time to search for the ones you want in the dat file.
+Enemy health, behavior states, and rather or not they pursue the player can be altered.
+Dream sequences can be cleared.
+Traps on the ground can be reset to active.
+You can skip straight to chapter 2 any time.
+You can kill off npc's without ever encountering them.
+You can change where the traders spawn.
+You can change rather or not lamps are on or off regardless of fuel.
+
+Closing: It was a lot of fun stomping through the woods in the dark, dodging dogs and chompers but alas, life has lead me to clearer meadows. I hope you find this clusterfuck of a tutorial useful. There are some things I could update, such as which effect/skill corresponds to which type# but realistically, no one has bothered to produce anything on how to mod the sav.dat file, so i feel like I have done enough. Good uck in your adventure, Stranger.
+
+
+
+
+
+
+
+
+
+				 
